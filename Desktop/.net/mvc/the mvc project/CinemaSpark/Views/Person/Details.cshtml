@@ -1,0 +1,192 @@
+﻿@model PersonViewModel
+
+@{
+    ViewData["Title"] = $"{Model.FirstName} {Model.LastName}";
+}
+
+<style>
+    .details-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .profile-img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border: 4px solid rgba(138, 99, 255, 0.3);
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .info-label {
+        color: #a0a0a0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-action {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 99, 255, 0.3);
+        }
+
+    
+    .filmography-table {
+        width: 100%; 
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        margin-top: -10px;
+        color: #e5e5e5;
+    }
+
+        .filmography-table thead th {
+            background-color: transparent;
+            border-bottom: 2px solid rgba(138, 99, 255, 0.3);
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .filmography-table tbody tr {
+            background-color: rgba(20, 20, 40, 0.5);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            opacity: 0;
+            animation: slideInUp 0.5s ease-out forwards;
+        }
+
+            .filmography-table tbody tr:hover {
+                transform: translateY(-4px) scale(1.01);
+                background-color: rgba(40, 40, 70, 0.7);
+                box-shadow: 0 8px 25px rgba(138, 99, 255, 0.2);
+            }
+
+        .filmography-table tbody td {
+            padding: 1.25rem 1rem;
+            vertical-align: middle;
+            border: none;
+        }
+
+            .filmography-table tbody td:first-child {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            .filmography-table tbody td:last-child {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+
+        .filmography-table .movie-title a {
+            color: #e5e5e5;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+            .filmography-table .movie-title a:hover {
+                color: #8a63ff;
+            }
+
+        .filmography-table .role-name {
+            color: #a0a0a0;
+            font-style: italic;
+        }
+
+    @@keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+<div class="details-card p-4 p-md-5 rounded-4" enctype="multipart/form-data">
+    <div class="row g-4 align-items-center">
+	    <div class="col-md-4 text-center" enctype="multipart/form-data">
+            <img src="~/UploadedFiles/images/@Model.ProfileImageUrl" alt="Profile picture of @Model.FirstName @Model.LastName" class="profile-img rounded-circle mx-auto d-block"/>
+	    </div>
+        <div class="col-md-8">
+            <h1 class="display-4 fw-bold gradient-text">@Model.FirstName @Model.LastName</h1>
+            <div class="row mt-3">
+                <div class="col-sm-6 mb-2">
+                    <div class="info-label">Nationality</div>
+                    <div class="fs-5 text-white">@(Model.Nationality ?? "N/A")</div>
+                </div>
+                <div class="col-sm-6 mb-2">
+                    <div class="info-label">Date of Birth</div>
+                    <div class="fs-5 text-white">@(Model.DateOfBirth?.ToString("MMMM d, yyyy") ?? "N/A")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4 border-secondary" />
+
+    <div>
+        <h5 class="h4 gradient-text">Biography</h5>
+        <p class="text-secondary">@(Model.Bio ?? "No biography available.")</p>
+    </div>
+
+    <div class="mt-5">
+        <h2 class="h3 fw-bold gradient-text mb-3">Filmography</h2>
+        @if (Model.Filmography.Any())
+        {
+            <div class="table-responsive">
+                <table class="filmography-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Movie Title</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Filmography.Count; i++)
+                        {
+                            var movie = Model.Filmography[i];
+                            <tr style="animation-delay: @(i * 0.1)s;">
+                                <td>@(movie.ReleaseDate?.Year.ToString() ?? "TBA")</td>
+                                <td class="movie-title"><a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.MovieId">@movie.MovieTitle</a></td>
+                                <td class="role-name">@movie.RoleName</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-secondary">This person has not been credited in any movies yet.</p>
+        }
+    </div>
+
+    <div class="text-end mt-4">
+	    @if (User.IsInRole("Admin"))
+	    {
+			<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-lg px-4 btn-action">Edit</a>
+			<a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">Back to List</a>
+	    }
+    </div>
+</div>
+

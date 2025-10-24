@@ -1,0 +1,56 @@
+﻿@model CinemaSpark.ViewModel.GenreViewModel
+
+@{
+	ViewData["Title"] = "Create Genre";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+    .form-control {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #e5e5e5;
+    }
+    .form-control:focus {
+        background-color: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        border-color: #8a63ff;
+        box-shadow: 0 0 15px rgba(138, 99, 255, 0.5);
+        outline: none;
+    }
+    .btn-submit {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+    }
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="row justify-content-center">
+	<div class="col-md-8 col-lg-6">
+		<div class="form-card p-4 p-md-5 rounded-4">
+			<h1 class="text-center mb-4 h2 fw-bold gradient-text">Create a New Genre</h1>
+			<form asp-action="Create" method="post">
+				<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+				<div class="mb-4">
+					<label asp-for="GenreName" class="form-label"></label>
+					<input asp-for="GenreName" class="form-control form-control-lg" />
+					<span asp-validation-for="GenreName" class="text-danger"></span>
+				</div>
+				<div class="d-grid gap-2">
+					<button type="submit" class="btn btn-primary btn-lg btn-submit">Create</button>
+					<a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

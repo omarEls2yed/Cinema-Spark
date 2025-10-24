@@ -1,0 +1,134 @@
+﻿@model IEnumerable<CinemaSpark.ViewModel.GenreViewModel>
+
+@{
+    ViewData["Title"] = "Genres";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    header, .controls-container {
+        position: relative;
+        z-index: 10;
+    }
+
+    .controls-container {
+        animation: fadeIn 0.8s ease-out 0.3s forwards;
+        opacity: 0;
+        background-color: rgba(20, 20, 40, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .item-card {
+        transition: all 0.3s ease;
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+        border-radius: 1rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+        .item-card:nth-of-type(3n+1) {
+            background-color: #2c2a4a;
+        }
+
+        .item-card:nth-of-type(3n+2) {
+            background-color: #8a63ff;
+        }
+
+        .item-card:nth-of-type(3n+3) {
+            background-color: #1e1e32;
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+    .card-footer-actions {
+        background-color: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+        .card-footer-actions a {
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+            .card-footer-actions a:hover {
+                transform: scale(1.1);
+                color: #8a63ff !important;
+            }
+
+            .card-footer-actions a.text-danger:hover {
+                color: #ff6b6b !important;
+            }
+
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="container-fluid">
+    <header class="text-center mb-8" style="animation: fadeIn 0.8s ease-out 0.1s forwards; opacity: 0;">
+        <h1 class="display-4 fw-bold text-white">
+            <i class="fas fa-tag"></i> <span class="gradient-text">Movie Genres</span>
+        </h1>
+    </header>
+
+    <div class="controls-container mb-8 p-2 rounded-pill d-flex flex-column flex-md-row gap-4 align-items-center justify-content-between">
+        <form asp-action="Index" method="get" class="position-relative w-100 w-md-auto flex-grow-1">
+            <input type="text" name="SearchValue" placeholder="Search for a genre..." class="w-100 py-3 px-5 rounded-pill text-white bg-transparent border-0" style="padding-right: 3rem; outline:none;" value="@Context.Request.Query["SearchValue"]">
+            <button type="submit" class="position-absolute text-secondary" style="right: 1.25rem; top: 50%; transform: translateY(-50%); background: none; border: none;">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+        <a asp-action="Create" class="btn btn-primary rounded-pill fw-bold py-2 px-4 d-flex align-items-center gap-2" style="background: linear-gradient(90deg, #8a63ff, #6495ed); border: none;">
+            <i class="fas fa-plus"></i> New Genre
+        </a>
+    </div>
+
+    <main class="row g-4 mt-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="item-card d-flex flex-column justify-content-between text-center h-100">
+                    <div class="p-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h3 class="h5 fw-bold text-white">@item.GenreName</h3>
+                    </div>
+                    <div class="card-footer-actions p-3 d-flex justify-content-center gap-3 text-sm">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="text-secondary fw-bold text-decoration-none">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="text-secondary fw-bold text-decoration-none">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger fw-bold text-decoration-none">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </main>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 my-5">
+            <i class="fas fa-meh fa-4x text-secondary mb-4"></i>
+            <h2 class="h3 fw-bold text-white">No Genres Found</h2>
+            <p class="text-secondary mt-2">Try a different search or create a new genre.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.item-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 100));
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CinemaSpark", "CinemaSpark.csproj", "{F5342C73-3F5F-4EBE-B118-B82511FDA91F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogicLayer", "..\BusinessLogicLayer\BusinessLogicLayer.csproj", "{3C053E8A-0A9D-4131-9DCB-8A0E183FDCEC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "..\DataAccessLayer\DataAccessLayer.csproj", "{1D287E7B-3CAA-43C8-B00F-7F624A791F3A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F5342C73-3F5F-4EBE-B118-B82511FDA91F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5342C73-3F5F-4EBE-B118-B82511FDA91F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5342C73-3F5F-4EBE-B118-B82511FDA91F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5342C73-3F5F-4EBE-B118-B82511FDA91F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C053E8A-0A9D-4131-9DCB-8A0E183FDCEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C053E8A-0A9D-4131-9DCB-8A0E183FDCEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C053E8A-0A9D-4131-9DCB-8A0E183FDCEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C053E8A-0A9D-4131-9DCB-8A0E183FDCEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D287E7B-3CAA-43C8-B00F-7F624A791F3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D287E7B-3CAA-43C8-B00F-7F624A791F3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D287E7B-3CAA-43C8-B00F-7F624A791F3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D287E7B-3CAA-43C8-B00F-7F624A791F3A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7D12CA5E-BF5B-438E-9CBE-AD00E5C0AB91}
+	EndGlobalSection
+EndGlobal

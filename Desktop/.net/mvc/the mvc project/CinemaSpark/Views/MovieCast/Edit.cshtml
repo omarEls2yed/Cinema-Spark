@@ -1,0 +1,75 @@
+﻿@model CinemaSpark.ViewModel.MovieCastViewModel
+
+@{
+    ViewData["Title"] = "Edit Role";
+}
+
+<style>
+    .form-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .form-control {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #e5e5e5;
+    }
+
+        .form-control:focus {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-color: #8a63ff;
+            box-shadow: 0 0 15px rgba(138, 99, 255, 0.5);
+            outline: none;
+        }
+
+    .btn-submit {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="form-card p-4 p-md-5 rounded-4">
+            <h1 class="text-center mb-1 h3 fw-bold gradient-text">Edit Role</h1>
+            <p class="text-center text-secondary mb-4">for <strong>@ViewBag.PersonFullName</strong> in <strong>@ViewBag.MovieTitle</strong></p>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="MovieId" />
+                <input type="hidden" asp-for="PersonId" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="RoleName" class="form-label"></label>
+                    <input asp-for="RoleName" class="form-control" />
+                    <span asp-validation-for="RoleName" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg btn-submit">Save Changes</button>
+                    <a asp-action="Index" asp-route-movieId="@Model.MovieId" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

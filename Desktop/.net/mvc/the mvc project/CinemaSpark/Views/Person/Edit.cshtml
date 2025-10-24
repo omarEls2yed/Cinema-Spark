@@ -1,0 +1,102 @@
+﻿@model CinemaSpark.ViewModel.PersonViewModel
+
+@{
+    ViewData["Title"] = $"Edit {Model.FirstName}";
+}
+
+<style>
+    .form-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .form-control {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #e5e5e5;
+    }
+
+        .form-control:focus {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-color: #8a63ff;
+            box-shadow: 0 0 15px rgba(138, 99, 255, 0.5);
+            outline: none;
+        }
+
+    .btn-submit {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="form-card p-4 p-md-5 rounded-4">
+            <h1 class="text-center mb-4 h2 fw-bold gradient-text">Edit @Model.FirstName</h1>
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ProfileImageUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Bio" class="form-label"></label>
+                    <textarea asp-for="Bio" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Bio" class="text-danger"></span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Nationality" class="form-label"></label>
+                        <input asp-for="Nationality" class="form-control" />
+                        <span asp-validation-for="Nationality" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DateOfBirth" class="form-label"></label>
+                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ProfileImageFile" class="form-label">Change Profile Picture</label>
+                    <input asp-for="ProfileImageFile" type="file" class="form-control" />
+                    <span asp-validation-for="ProfileImageFile" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg btn-submit">Save Changes</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

@@ -1,0 +1,46 @@
+﻿@model CinemaSpark.ViewModel.MovieViewModel
+
+@{
+	ViewData["Title"] = "Delete Movie";
+}
+
+<style>
+    .delete-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(229, 62, 62, 0.4);
+        animation: fadeIn 0.8s ease-out forwards;
+        text-align: center;
+    }
+    .poster-image-small {
+        width: 150px;
+        height: auto;
+        object-fit: cover;
+        border: 2px solid rgba(229, 62, 62, 0.5);
+    }
+    .btn-danger {
+        background: #e53e3e;
+        border: none;
+    }
+</style>
+
+<div class="row justify-content-center">
+	<div class="col-md-8 col-lg-7">
+		<div class="delete-card p-4 p-md-5 rounded-4">
+			<img src="~/UploadedFiles/images/@Model.PosterImageUrl" alt="Poster for @Model.Title" class="poster-image-small rounded-3 mb-4 mx-auto" />
+			<h1 class="h2 text-white">Confirm Deletion</h1>
+			<p class="text-secondary mt-3">
+				Are you sure you want to permanently delete the movie: <strong>@Model.Title</strong>?
+			</p>
+			<p class="text-danger fw-bold">This action cannot be undone and will remove all associated cast, genre, and award records.</p>
+            
+			<form asp-action="Delete" method="post">
+				<input type="hidden" asp-for="Id" />
+				<div class="d-flex justify-content-center gap-3 mt-4">
+					<button type="submit" class="btn btn-danger px-5">Delete</button>
+					<a asp-action="Index" class="btn btn-outline-secondary px-5">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

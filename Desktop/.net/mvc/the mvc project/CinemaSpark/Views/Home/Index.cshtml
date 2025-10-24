@@ -1,0 +1,425 @@
+﻿@model CinemaSpark.ViewModel.HomeViewModel
+@using CinemaSpark.HelperMethods
+@{
+    ViewData["Title"] = "Home Page";
+    var videoUrl = "https://youtu.be/oKa6u7LT0qE?si=cRzdcQSoFmykICHH";
+}
+
+<style>
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .content-section {
+        margin-top: 4rem;
+        animation: fadeIn 1s ease-out;
+        position: relative;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #8a63ff;
+        padding-left: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #e5e5e5;
+        margin: 0;
+    }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; 
+        height: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: scale(1.4); 
+        }
+
+    .carousel-container {
+        position: relative;
+    }
+
+    .scroll-carousel {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 1.5rem;
+        gap: 1.5rem;
+        -ms-overflow-style: none; 
+        scrollbar-width: none; 
+        scroll-behavior: smooth;
+    }
+
+        .scroll-carousel::-webkit-scrollbar {
+            display: none; 
+        }
+
+    .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(20, 20, 40, 0.7);
+        color: #8a63ff;
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: background-color 0.2s ease, opacity 0.3s ease, transform 0.2s ease;
+        opacity: 0;
+    }
+
+    .carousel-container:hover .carousel-arrow {
+        opacity: 1;
+    }
+
+    .carousel-arrow.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .carousel-arrow:hover {
+        background-color: rgba(40, 40, 70, 0.9);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .arrow-left {
+        left: -22px;
+    }
+
+    .arrow-right {
+        right: -22px;
+    }
+
+    .movie-card {
+        flex: 0 0 200px;
+        background-color: #1e1e32;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .ranking-number {
+        font-size: 6rem;
+        font-weight: 800;
+        position: absolute;
+        left: -10px;
+        bottom: 20px;
+        z-index: 1;
+        -webkit-text-stroke: 2px rgba(138, 99, 255, 0.2);
+        color: transparent;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(138, 99, 255, 0.3);
+    }
+
+    .movie-card-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .movie-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .movie-card-info {
+        padding: 1rem;
+        margin-top: auto;
+    }
+
+    .movie-card-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #e5e5e5;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .movie-card-year {
+        font-size: 0.9rem;
+        color: #a0a0a0;
+    }
+
+    .movie-card-rating {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #ffc107; 
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+        .movie-card-rating .fa-star {
+            font-size: 0.9rem;
+        }
+
+
+    .celebrity-card {
+        flex: 0 0 150px;
+        text-align: center;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+        .celebrity-card:hover {
+            transform: translateY(-8px);
+        }
+
+    .celebrity-photo-container {
+        position: relative;
+    }
+
+    .celebrity-ranking {
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        z-index: 2;
+        border: 2px solid #0d0d1a;
+    }
+
+    .celebrity-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #1e1e32;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .celebrity-card:hover .celebrity-photo {
+        transform: scale(1.05);
+        border-color: #8a63ff;
+    }
+
+    .celebrity-name {
+        margin-top: 0.75rem;
+        color: #e5e5e5;
+        font-weight: bold;
+    }
+
+    .celebrity-roles-count {
+        font-size: 0.8rem;
+        color: #a0a0a0;
+    }
+
+
+    .search-bar-container {
+        margin-bottom: 4rem;
+        animation: fadeIn 1s ease-out 0.2s forwards;
+        opacity: 0;
+    }
+
+    .search-input-home {
+        background-color: rgba(20, 20, 40, 0.7) !important;
+        border: 1px solid rgba(138, 99, 255, 0.3) !important;
+        color: #e5e5e5 !important;
+        padding: 0.75rem 1rem !important;
+        padding-right: 3rem !important;
+        border-radius: 0.5rem !important;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+        .search-input-home:focus {
+            border-color: #8a63ff !important;
+            box-shadow: 0 0 15px rgba(138, 99, 255, 0.5) !important;
+            outline: none;
+        }
+
+    .search-button-home {
+        background: none !important;
+        border: none !important;
+        color: #8a63ff !important;
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 1.25rem;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+        .search-button-home:hover {
+            color: #6495ed !important;
+            transform: translateY(-50%) scale(1.1);
+        }
+</style>
+
+<div>
+    <section class="content-section search-bar-container">
+        <form asp-controller="Movie" asp-action="Index" method="get" class="position-relative">
+            <input type="text" name="searchValue" placeholder="Search for a movie..." class="form-control form-control-lg search-input-home" />
+            <button type="submit" class="search-button-home">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title">Featured Trailer</h2>
+        </div>
+        <div class="video-container">
+            <iframe src="@(VideoHelper.GetYouTubeEmbedUrl(videoUrl) + "?autoplay=1&controls=0&modestbranding=1&rel=0")"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title">Top 10 Movies This Week</h2>
+        </div>
+        <div class="carousel-container">
+            <div class="scroll-carousel">
+                @if (Model.TopMovies.Any())
+                {
+                    @for (var i = 0; i < Model.TopMovies.Count(); i++)
+                    {
+                        var movie = Model.TopMovies.ElementAt(i);
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" class="text-decoration-none">
+                            <div class="movie-card">
+                                <span class="ranking-number">@(i + 1)</span>
+                                <div class="movie-card-content">
+                                    <img src="~/UploadedFiles/images/@movie.PosterImageUrl"
+                                         alt="Poster for @movie.Title" class="movie-card-img">
+                                    <div class="movie-card-info">
+                                        <h3 class="movie-card-title">@movie.Title</h3>
+                                        <p class="movie-card-year">@(movie.ReleaseDate?.Year.ToString() ?? "N/A")</p>
+                                        @if (movie.AverageRating > 0)
+                                        {
+                                            <p class="movie-card-rating"><i class="fas fa-star me-1"></i> @movie.AverageRating.ToString("F1")/10</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <p class="text-secondary text-center w-100">No top movies available yet. Add some movies and ratings!</p>
+                }
+            </div>
+            <div class="carousel-arrow arrow-left"><i class="fas fa-chevron-left"></i></div>
+            <div class="carousel-arrow arrow-right"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title">Top 10 Billed Celebrities</h2>
+        </div>
+        <div class="carousel-container">
+            <div class="scroll-carousel">
+                @if (Model.TopActors.Any())
+                {
+                    @for (var i = 0; i < Model.TopActors.Count(); i++)
+                    {
+                        var actor = Model.TopActors.ElementAt(i);
+                        <a asp-controller="Person" asp-action="Details" asp-route-id="@actor.Id" class="text-decoration-none">
+                            <div class="celebrity-card">
+                                <div class="celebrity-photo-container">
+                                    <span class="celebrity-ranking">@(i + 1)</span>
+                                    <img src="~/UploadedFiles/images/@actor.ProfileImageUrl"
+                                         alt="Photo of @actor.FullName" class="celebrity-photo">
+                                </div>
+                                <p class="celebrity-name">@actor.FullName</p>
+                                <p class="celebrity-roles-count">@actor.NumberOfRoles roles</p>
+                            </div>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <p class="text-secondary text-center w-100">No top actors available yet. Add some people and movie roles!</p>
+                }
+            </div>
+            <div class="carousel-arrow arrow-left"><i class="fas fa-chevron-left"></i></div>
+            <div class="carousel-arrow arrow-right"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.carousel-container').forEach(container => {
+                const carousel = container.querySelector('.scroll-carousel');
+                const leftArrow = container.querySelector('.arrow-left');
+                const rightArrow = container.querySelector('.arrow-right');
+
+                if (!carousel || !leftArrow || !rightArrow) return;
+
+                function updateArrows() {
+                    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+                    leftArrow.classList.toggle('hidden', carousel.scrollLeft <= 0);
+                    rightArrow.classList.toggle('hidden', carousel.scrollLeft >= maxScrollLeft - 1);
+                }
+
+                leftArrow.addEventListener('click', () => {
+                    carousel.scrollLeft -= carousel.clientWidth * 0.7; 
+                });
+
+                rightArrow.addEventListener('click', () => {
+                    carousel.scrollLeft += carousel.clientWidth * 0.7;
+                });
+
+                carousel.addEventListener('scroll', updateArrows);
+                window.addEventListener('resize', updateArrows);
+                setTimeout(updateArrows, 100);
+            });
+        });
+    </script>
+}
+

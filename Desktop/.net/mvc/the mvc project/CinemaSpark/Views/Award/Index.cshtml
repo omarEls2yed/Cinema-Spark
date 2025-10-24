@@ -1,0 +1,258 @@
+﻿@model IEnumerable<AwardViewModel>
+
+@{
+    ViewData["Title"] = "Awards";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+   
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes twinkle {
+        0% {
+            background-position: 0 0;
+        }
+
+        100% {
+            background-position: -10000px 5000px;
+        }
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0d0d1a;
+        color: #e5e5e5;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: radial-gradient(ellipse at 70% 30%, rgba(108, 52, 131, 0.2), transparent 70%), radial-gradient(ellipse at 30% 70%, rgba(46, 82, 163, 0.2), transparent 70%);
+        }
+
+    #stars-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000'%3E%3Ccircle cx='800' cy='600' r='1' fill='%23fff'/%3E%3Ccircle cx='200' cy='300' r='1.5' fill='%23fff'/%3E%3Ccircle cx='1200' cy='900' r='1' fill='%23fff'/%3E%3Ccircle cx='1800' cy='1500' r='1.5' fill='%23fff'/%3E%3Ccircle cx='500' cy='1300' r='1' fill='%23fff'/%3E%3Ccircle cx='1500' cy='400' r='1' fill='%23fff'/%3E%3C/svg%3E");
+        animation: twinkle 200s linear infinite;
+    }
+
+    .spotlight {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(100, 100, 255, 0.1), transparent 70%); 
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        transition: opacity 0.3s;
+        opacity: 0;
+        will-change: transform;
+    }
+
+    body:hover .spotlight {
+        opacity: 1;
+    }
+
+    header, .controls-container {
+        animation: fadeIn 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    header {
+        animation-delay: 0.1s; 
+    }
+
+    .controls-container {
+        animation-delay: 0.3s; 
+        background-color: rgba(20, 20, 40, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .award-card {
+        transition: all 0.3s ease;
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+        border-radius: 1rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+        .award-card:nth-of-type(3n+1) {
+            background-color: #2c2a4a;
+        }
+
+        .award-card:nth-of-type(3n+2) {
+            background-color: #8a63ff;
+        }
+
+        .award-card:nth-of-type(3n+3) {
+            background-color: #1e1e32;
+        }
+
+        .award-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+    .sort-button {
+        transition: all 0.2s ease;
+    }
+
+        .sort-button.active {
+            background-color: #007BFF; 
+            color: white;
+        }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed); 
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    #main-content-wrapper {
+    }
+</style>
+
+<div id="stars-container"></div>
+<div class="spotlight"></div>
+
+<div id="main-content-wrapper" class="container mx-auto px-4 py-8">
+
+    <header class="text-center mb-8 flex flex-col sm:flex-row justify-between items-center">
+        <div>
+            <h1 class="text-5xl font-extrabold text-white mb-2">
+                <i class="fas fa-film text-purple-400"></i> <span class="gradient-text">AWARDS & RECOGNITION</span>
+            </h1>
+        </div>
+        <a asp-action="Create" class="mt-4 sm:mt-0 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-blue-500/50 flex items-center gap-2 hover:scale-105 hover:-translate-y-1">
+            <i class="fas fa-plus"></i> New Award
+        </a>
+    </header>
+
+    <div class="controls-container mb-8 p-2 rounded-full flex flex-col md:flex-row gap-4 items-center justify-between">
+        <form asp-action="Index" method="get" class="relative w-full md:flex-grow group">
+            <input type="text" name="SearchValue" placeholder="Search for an award..." class="w-full py-3 px-5 pr-12 rounded-full text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-shadow bg-transparent border-none" value="@Context.Request.Query["SearchValue"]">
+            <button type="submit" class="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 group-hover:text-purple-400 transition-colors">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+        <div id="sortControls" class="flex gap-2 p-1">
+            <button id="sortByName" class="sort-button text-gray-300 font-semibold py-2 px-4 rounded-full hover:bg-white/10 hover:text-white">Sort A-Z</button>
+            <button id="sortById" class="sort-button text-gray-300 font-semibold py-2 px-4 rounded-full hover:bg-white/10 hover:text-white">Sort by ID</button>
+        </div>
+    </div>
+
+    <main id="awardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        @foreach (var item in Model)
+        {
+            <div class="award-card flex flex-col justify-between" data-name="@item.AwardName" data-id="@item.Id">
+                <div class="p-6 text-center flex-grow flex items-center justify-center">
+                    <h3 class="text-2xl font-bold text-white" title="@item.AwardName">@item.AwardName</h3>
+                </div>
+                <div class="bg-black/20 p-3 flex items-center justify-center gap-4 text-sm border-t border-white/10">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="text-gray-300 hover:text-white font-bold transition-transform hover:scale-110">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="text-gray-300 hover:text-white font-bold transition-transform hover:scale-110">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="text-red-500 hover:text-red-400 font-bold transition-transform hover:scale-110">Delete</a>
+                </div>
+            </div>
+        }
+    </main>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-16">
+            <i class="fas fa-meh text-6xl text-purple-400 mb-4"></i>
+            <h2 class="text-3xl font-bold text-white">No Awards Found</h2>
+            <p class="text-gray-400 mt-2">Try a different search term or create a new award.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const spotlight = document.querySelector('.spotlight');
+            const awardsGrid = document.getElementById('awardsGrid');
+            const mainContentWrapper = document.getElementById('main-content-wrapper');
+            const sortByNameBtn = document.getElementById('sortByName');
+            const sortByIdBtn = document.getElementById('sortById');
+
+            document.addEventListener('mousemove', (e) => {
+                requestAnimationFrame(() => {
+                    spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+
+                });
+            });
+
+            let awardCards = Array.from(document.querySelectorAll('.award-card'));
+            awardCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 100)); 
+            });
+
+            const originalOrder = [...awardCards];
+            const applySort = (sortedCards) => {
+                awardsGrid.innerHTML = '';
+                sortedCards.forEach(card => awardsGrid.appendChild(card));
+            };
+
+            sortByNameBtn.addEventListener('click', () => {
+                sortByIdBtn.classList.remove('active');
+                sortByNameBtn.classList.toggle('active');
+                if (sortByNameBtn.classList.contains('active')) {
+                    const sorted = [...originalOrder].sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+                    applySort(sorted);
+                } else {
+                    applySort(originalOrder);
+                }
+            });
+
+            sortByIdBtn.addEventListener('click', () => {
+                sortByNameBtn.classList.remove('active');
+                sortByIdBtn.classList.toggle('active');
+                if (sortByIdBtn.classList.contains('active')) {
+                    const sorted = [...originalOrder].sort((a, b) => parseInt(a.dataset.id) - parseInt(b.dataset.id));
+                    applySort(sorted);
+                } else {
+                    applySort(originalOrder);
+                }
+            });
+        });
+    </script>
+}
+

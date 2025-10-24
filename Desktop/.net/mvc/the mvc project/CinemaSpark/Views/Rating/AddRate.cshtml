@@ -1,0 +1,70 @@
+﻿@model CinemaSpark.ViewModel.RatingViewModel
+
+@{
+    ViewData["Title"] = "Add Your Rating";
+}
+
+<style>
+    .form-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .form-control, .form-select {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #e5e5e5;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-color: #8a63ff;
+            box-shadow: 0 0 15px rgba(138, 99, 255, 0.5);
+            outline: none;
+        }
+
+    .btn-submit {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="form-card p-4 p-md-5 rounded-4">
+            <h1 class="text-center mb-2 h3 fw-bold gradient-text">Add Your Review for</h1>
+            <h2 class="text-center mb-4 h5 text-white">@ViewBag.MovieTitle</h2>
+            <form asp-action="AddRate" method="post">
+                <input type="hidden" asp-for="MovieId" />
+                <input type="hidden" asp-for="ApplicationUserId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+                    <label asp-for="Score" class="form-label">Your Score (1-10)</label>
+                    <input asp-for="Score" type="number" min="1" max="10" class="form-control form-control-lg" />
+                    <span asp-validation-for="Score" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ReviewText" class="form-label">Your Review (Optional)</label>
+                    <textarea asp-for="ReviewText" class="form-control form-control-lg" rows="5"></textarea>
+                    <span asp-validation-for="ReviewText" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg btn-submit">Submit Review</button>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@Model.MovieId" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

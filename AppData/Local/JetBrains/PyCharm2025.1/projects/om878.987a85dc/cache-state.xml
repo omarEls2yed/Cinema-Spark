@@ -1,0 +1,41 @@
+<project version="4">
+  <component name="JsBuildToolGruntFileManager" detection-done="true" sorting="DEFINITION_ORDER" />
+  <component name="JsBuildToolPackageJson" detection-done="true" sorting="DEFINITION_ORDER" />
+  <component name="JsGulpfileManager">
+    <detection-done>true</detection-done>
+    <sorting>DEFINITION_ORDER</sorting>
+  </component>
+  <component name="ProjectUserFactors">
+    <factor id="completionFinishedType">
+      <dailyData date="٢٥-٠٤-٢٠٢٥">
+        <observation name="cancelled" value="١٫٠" />
+        <observation name="typedSelect" value="١٫٠" />
+      </dailyData>
+    </factor>
+    <factor id="completionType">
+      <dailyData date="٢٥-٠٤-٢٠٢٥">
+        <observation name="BASIC" value="١٫٠" />
+      </dailyData>
+    </factor>
+    <factor id="completionUsage">
+      <dailyData date="٢٥-٠٤-٢٠٢٥">
+        <observation name="count" value="٢٫٠" />
+      </dailyData>
+    </factor>
+    <factor id="timeBetweenTyping">
+      <dailyData date="٢٥-٠٤-٢٠٢٥">
+        <observation name="average" value="٥٢٫٥" />
+        <observation name="count" value="٢٫٠" />
+      </dailyData>
+    </factor>
+  </component>
+  <component name="RestoreUpdateTree"><![CDATA[{}]]></component>
+  <component name="VcsDirectoryMappingCache">
+    <option name="roots">
+      <set>
+        <option value="$PROJECT_DIR$" />
+      </set>
+    </option>
+    <option name="vcsName" value="Git" />
+  </component>
+</project>

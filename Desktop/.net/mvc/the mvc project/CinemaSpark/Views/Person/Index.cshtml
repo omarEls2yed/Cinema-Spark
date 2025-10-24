@@ -1,0 +1,155 @@
+﻿@model IEnumerable<CinemaSpark.ViewModel.PersonViewModel>
+
+@{
+    ViewData["Title"] = "People";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    
+    header, .controls-container {
+        position: relative;
+        z-index: 10;
+    }
+
+    .controls-container {
+        animation: fadeIn 0.8s ease-out 0.3s forwards;
+        opacity: 0;
+        background-color: rgba(20, 20, 40, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .person-card {
+        background-color: rgba(20, 20, 40, 0.6);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        transition: all 0.3s ease;
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0;
+        overflow: hidden;
+    }
+
+        .person-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(138, 99, 255, 0.2);
+            border-color: rgba(138, 99, 255, 0.5);
+        }
+
+    .person-image-wrapper {
+        height: 300px;
+        background-color: #1e1e32;
+        overflow: hidden;
+    }
+
+    .person-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.3s ease;
+    }
+
+    .person-card:hover .person-image {
+        transform: scale(1.1);
+    }
+
+    .card-footer-actions {
+        background-color: rgba(0,0,0,0.3);
+        border-top: 1px solid rgba(138, 99, 255, 0.2);
+    }
+
+        .card-footer-actions a {
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+            .card-footer-actions a:hover {
+                transform: scale(1.1);
+                color: #8a63ff !important;
+            }
+
+            .card-footer-actions a.text-danger:hover {
+                color: #ff6b6b !important;
+            }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="container-fluid">
+    
+    <header class="text-center mb-8" style="animation: fadeIn 0.8s ease-out 0.1s forwards; opacity: 0;">
+        <h1 class="display-4 fw-bold text-white">
+            <i class="fas fa-users"></i> <span class="gradient-text">Cast & Crew</span>
+        </h1>
+    </header>
+
+    
+    <div class="controls-container mb-8 p-2 rounded-pill d-flex flex-column flex-md-row gap-4 align-items-center justify-content-between">
+        <form asp-action="Index" method="get" class="position-relative w-100 w-md-auto flex-grow-1">
+            <input type="text" name="SearchValue" placeholder="Search by name..." class="w-100 py-3 px-5 rounded-pill text-white bg-transparent border-0" style="padding-right: 3rem; outline:none;" value="@Context.Request.Query["SearchValue"]">
+            <button type="submit" class="position-absolute text-secondary" style="right: 1.25rem; top: 50%; transform: translateY(-50%); background: none; border: none;">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+        <a asp-action="Create" class="btn btn-primary rounded-pill fw-bold py-2 px-4 d-flex align-items-center gap-2" style="background: linear-gradient(90deg, #8a63ff, #6495ed); border: none;">
+            <i class="fas fa-plus"></i> Add New Person
+        </a>
+    </div>
+
+    
+    <main class="row g-4 mt-5">
+        @foreach (var person in Model)
+        {
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <a asp-action="Details" asp-route-id="@person.Id" class="text-decoration-none">
+                    <div class="person-card rounded-4 d-flex flex-column text-center h-100">
+                        <div class="person-image-wrapper">
+	                        <img src="~/UploadedFiles/images/@person.ProfileImageUrl" alt="Profile image of @person.FirstName @person.LastName" class="person-image">
+                                 alt="Profile image of @person.FirstName @person.LastName" class="person-image">
+                        </div>
+                        <div class="p-3 flex-grow-1 d-flex flex-column justify-content-center">
+	                        <h3 class="h5 fw-bold text-white mb-1">@person.FirstName @person.LastName</h3>
+                        </div>
+	                    @if (User.IsInRole("Admin"))
+	                    {
+		                    <div class="card-footer-actions p-3 d-flex justify-content-center gap-3 text-sm">
+			                    <a asp-action="Edit" asp-route-id="@person.Id" class="text-secondary fw-bold text-decoration-none">Edit</a>
+			                    <a asp-action="Details" asp-route-id="@person.Id" class="text-secondary fw-bold text-decoration-none">Details</a>
+			                    <a asp-action="Delete" asp-route-id="@person.Id" class="text-danger fw-bold text-decoration-none">Delete</a>
+		                    </div>
+	                    }
+                    </div>
+                </a>
+            </div>
+        }
+    </main>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 my-5">
+            <i class="fas fa-user-slash fa-4x text-secondary mb-4"></i>
+            <h2 class="h3 fw-bold text-white">No People Found</h2>
+            <p class="text-secondary mt-2">Try a different search or add a new person to the database.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.person-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 100));
+            });
+        });
+    </script>
+}
+

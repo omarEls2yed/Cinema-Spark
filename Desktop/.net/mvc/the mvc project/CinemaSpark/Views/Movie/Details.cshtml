@@ -1,0 +1,443 @@
+﻿@model CinemaSpark.ViewModel.MovieViewModel
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    .details-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(138, 99, 255, 0.2);
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .poster-container {
+        position: relative;
+    }
+
+    .poster-img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        object-fit: cover;
+        border: 4px solid rgba(138, 99, 255, 0.3);
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .info-label {
+        color: #a0a0a0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+
+    .btn-action {
+        background: linear-gradient(90deg, #8a63ff, #6495ed);
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 99, 255, 0.3);
+        }
+
+    .review-section, .add-review-section {
+        border-top: 1px solid rgba(138, 99, 255, 0.2);
+        margin-top: 2rem;
+        padding-top: 2rem;
+    }
+
+    .review-card {
+        background-color: rgba(0, 0, 0, 0.2);
+        border-left: 3px solid #8a63ff;
+    }
+
+    .star-rating .fa-star {
+        color: #ffc107;
+    }
+
+    .form-control, .form-select {
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #e5e5e5;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-color: #8a63ff;
+            box-shadow: 0 0 15px rgba(138, 99, 255, 0.5);
+            outline: none;
+        }
+
+    .cosmic-alert {
+        background-color: rgba(229, 62, 62, 0.25);
+        border: 1px solid rgba(229, 62, 62, 0.5);
+        color: #f5c5c5;
+        transition: opacity 0.5s ease-out;
+    }
+
+    .review-actions a {
+        color: #a0a0a0;
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: color 0.2s ease;
+    }
+
+        .review-actions a:hover {
+            color: #fff;
+        }
+
+    .review-actions .text-danger:hover {
+        color: #ff6b6b !important;
+    }
+
+    .interactive-star-rating {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+        .interactive-star-rating .star {
+            font-size: 2rem;
+            color: #4a5568;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .interactive-star-rating:hover .star {
+            color: #ffc107;
+        }
+
+        .interactive-star-rating .star:hover ~ .star {
+            color: #4a5568;
+        }
+
+        .interactive-star-rating .star.selected {
+            color: #ffc107;
+        }
+
+    .cast-section {
+        margin-top: 2rem;
+    }
+
+    .cast-list-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+        text-decoration: none;
+    }
+
+        .cast-list-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+    .cast-member-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .cast-member-name {
+        font-weight: 600;
+        color: #e5e5e5;
+    }
+
+    .cast-member-role {
+        font-size: 0.9rem;
+        color: #a0a0a0;
+    }
+
+    .genre-tag {
+        background-color: rgba(138, 99, 255, 0.15);
+        border: 1px solid rgba(138, 99, 255, 0.3);
+        color: #c1b2ff;
+        padding: 0.3rem 0.8rem;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .watchlist-btn {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 48px;
+        height: 48px;
+        background-color: rgba(13, 13, 26, 0.7);
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        border-bottom-right-radius: 8px;
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .watchlist-btn.watched {
+            background-color: #8a63ff;
+        }
+
+        .watchlist-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .watchlist-btn.watched:hover {
+            background-color: #6e48ff;
+        }
+</style>
+
+<div class="details-card p-4 p-md-5 rounded-4">
+    <div class="row g-5">
+        <div class="col-lg-4 text-center">
+	        <div class="poster-container d-inline-block">
+		        <img src="~/UploadedFiles/images/@Model.PosterImageUrl"
+		             alt="Poster for @Model.Title" class="poster-img rounded-3 mx-auto d-block mb-4"/>
+		        @if (User.Identity.IsAuthenticated)
+		        {
+			         <button type="button" id="watchedToggleButton" class="watchlist-btn @(Model.IsInCurrentUserWatchlist ? "watched" : "")">
+                        <i class="fas @(Model.IsInCurrentUserWatchlist ? "fa-check" : "fa-plus")"></i>
+                    </button>
+		        }
+            </div>
+	        <div class="d-grid gap-2">
+		        @if (User.IsInRole("Admin"))
+		        {
+			        <a asp-controller="MovieCast" asp-action="Index" asp-route-movieId="@Model.Id" class="btn btn-outline-secondary">Manage Cast</a>
+		        }
+	        </div>
+
+	        @if (Model.MovieCasts != null && Model.MovieCasts.Any())
+	        {
+		        <div class="cast-section text-start">
+			        <h5 class="h6 gradient-text mb-3">Top Cast</h5>
+			        @foreach (var castMember in Model.MovieCasts.Take(5))
+			        {
+				        <a asp-controller="Person" asp-action="Details" asp-route-id="@castMember.PersonId" class="cast-list-item">
+					        <div>
+						        <div class="cast-member-name">@castMember.Person.FirstName @castMember.Person.LastName</div>
+						        <div class="cast-member-role">@castMember.RoleName</div>
+					        </div>
+				        </a>
+			        }
+		        </div>
+	        }
+        </div>
+
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold gradient-text">@Model.Title</h1>
+            <p class="text-secondary fs-5">@Model.Tagline</p>
+			
+            @if (Model.MovieGenres != null && Model.MovieGenres.Any())
+            {
+	            <div class="d-flex flex-wrap gap-2 my-3">
+		            @foreach (var movieGenre in Model.MovieGenres)
+		            {
+			            <span class="genre-tag">@movieGenre.Genre.GenreName</span>
+		            }
+	            </div>
+            }
+
+            <div class="row mt-4">
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="info-label">Release Year</div>
+                    <div class="fs-5 text-white">@(Model.ReleaseDate?.Year.ToString() ?? "N/A")</div>
+                </div>
+                <div class="col-6 col-md-3 mb-3">
+                    <div class="info-label">Runtime</div>
+                    <div class="fs-5 text-white">@(Model.RuntimeMinutes?.ToString() ?? "N/A") min</div>
+                </div>
+            </div>
+
+            <h5 class="h4 mt-4 gradient-text">Synopsis</h5>
+            <p class="text-secondary">@(Model.Synopsis ?? "No synopsis available.")</p>
+
+            @if (!string.IsNullOrEmpty(Model.TrailerUrl))
+            {
+                <h5 class="h4 mt-4 gradient-text">Trailer</h5>
+                <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                    <iframe src="@Model.TrailerUrl" title="Movie Trailer" allowfullscreen></iframe>
+                </div>
+            }
+
+            <div class="review-section">
+                <h5 class="h4 gradient-text">User Reviews</h5>
+                @if (Model.Ratings != null && Model.Ratings.Any())
+                {
+                    foreach (var rating in Model.Ratings)
+                    {
+                        <div class="review-card p-3 rounded-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="fw-bold text-white">@rating.ApplicationUser.FirstName @rating.ApplicationUser.LastName</div>
+                                <div class="star-rating">
+                                    @for (int i = 1; i <= 10; i++)
+                                    {
+                                        <i class="fas fa-star @(i <= rating.Score ? "" : "text-secondary")"></i>
+                                    }
+                                </div>
+                            </div>
+                            <p class="text-secondary mt-2 mb-0">@rating.ReviewText</p>
+
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <small class="text-muted">Posted on @rating.DatePosted.ToString("MMMM d, yyyy")</small>
+
+                                @if (User.Identity.IsAuthenticated && rating.ApplicationUserId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+                                {
+                                    <div class="review-actions">
+                                        <a asp-controller="Rating" asp-action="Edit" asp-route-ratingId="@rating.Id" class="me-3">
+                                            <i class="fas fa-pencil-alt fa-fw"></i> Edit
+                                        </a>
+                                        <a asp-controller="Rating" asp-action="Delete" asp-route-ratingId="@rating.Id" class="text-danger">
+                                            <i class="fas fa-trash fa-fw"></i> Delete
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-secondary">Be the first to review this movie!</p>
+                }
+            </div>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="add-review-section">
+                    <h5 class="h4 gradient-text">Add Your Review</h5>
+
+                    @if (TempData["RatingError"] != null)
+                    {
+                        <div id="ratingErrorAlert" class="alert cosmic-alert" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i> @TempData["RatingError"]
+                        </div>
+                    }
+
+                    <form asp-controller="Rating" asp-action="AddRate" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" name="MovieId" value="@Model.Id" />
+                        <input type="hidden" name="ApplicationUserId" value="@User.FindFirstValue(ClaimTypes.NameIdentifier)" />
+
+                        <div class="mb-3">
+                            <label for="Score" class="form-label">Your Score</label>
+                            <input type="hidden" name="Score" id="ratingScore" value="0" />
+                            <div class="interactive-star-rating" id="starRatingContainer">
+                                @for (int i = 1; i <= 10; i++)
+                                {
+                                    <i class="fas fa-star star" data-value="@i" title="@i out of 10"></i>
+                                }
+                            </div>
+                            <span data-valmsg-for="Score" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+	                        <label for="ReviewText" class="form-label">Your Review (Optional)</label>
+	                        <textarea name="ReviewText" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-action">Submit Review</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ratingAlert = document.getElementById('ratingErrorAlert');
+
+            if (ratingAlert) {
+                setTimeout(() => {
+                    ratingAlert.style.opacity = '0';
+                    setTimeout(() => {
+                        ratingAlert.style.display = 'none';
+                    }, 500);
+                }, 5000);
+            }
+
+            const starContainer = document.getElementById('starRatingContainer');
+            const scoreInput = document.getElementById('ratingScore');
+
+            if (starContainer && scoreInput) {
+                const stars = Array.from(starContainer.querySelectorAll('.star'));
+                let currentRating = 0;
+
+                const updateStars = (rating) => {
+                    stars.forEach(star => {
+                        star.classList.toggle('selected', star.dataset.value <= rating);
+                    });
+                };
+
+                starContainer.addEventListener('click', e => {
+                    if (e.target.classList.contains('star')) {
+                        currentRating = parseInt(e.target.dataset.value, 10);
+                        scoreInput.value = currentRating;
+                        updateStars(currentRating);
+                    }
+                });
+            }
+
+            
+            const watchedBtn = document.getElementById('watchedToggleButton');
+
+            if (watchedBtn) {
+                watchedBtn.addEventListener('click', () => {
+                    const movieId = @Model.Id;
+                    const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                    if (!tokenInput) {
+                        console.error("Anti-forgery token not found.");
+                        return;
+                    }
+                    const token = tokenInput.value;
+
+                    const formData = new FormData();
+                    formData.append('MovieId', movieId.toString());
+
+                    
+                    fetch('/WatchlistItem/Toggle', {
+                        method: 'POST',
+                        headers: {
+                            'RequestVerificationToken': token
+                        },
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error(`Network response was not ok: ${response.statusText}`);
+                            throw new Error("Network response was not ok");
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            watchedBtn.classList.toggle('watched', data.watched);
+                            const icon = watchedBtn.querySelector('i');
+                            icon.classList.toggle('fa-plus', !data.watched);
+                            icon.classList.toggle('fa-check', data.watched);
+                        } else {
+                            console.error("Failed to toggle watchlist status.");
+                        }
+                    })
+                    .catch(error => console.error('Error during fetch:', error));
+                });
+            }
+        });
+    </script>
+}

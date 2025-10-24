@@ -1,0 +1,41 @@
+﻿@model CinemaSpark.ViewModel.MovieCastViewModel
+
+@{
+	ViewData["Title"] = "Remove Cast Member";
+}
+
+<style>
+    .delete-card {
+        background-color: rgba(20, 20, 40, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(229, 62, 62, 0.4);
+        animation: fadeIn 0.8s ease-out forwards;
+        text-align: center;
+    }
+    .btn-danger {
+        background: #e53e3e;
+        border: none;
+    }
+</style>
+
+<div class="row justify-content-center">
+	<div class="col-md-8 col-lg-7">
+		<div class="delete-card p-4 p-md-5 rounded-4">
+			<i class="fas fa-exclamation-triangle fa-4x text-danger mb-4"></i>
+			<h1 class="h2 text-white">Confirm Removal</h1>
+			<p class="text-secondary mt-3 fs-5">
+				Are you sure you want to remove <strong>@Model.PersonFullName</strong> from the cast of <strong>@Model.MovieTitle</strong>?
+			</p>
+			<p class="text-danger fw-bold">This action cannot be undone.</p>
+            
+			<form asp-action="Remove" method="post">
+				<input type="hidden" asp-for="MovieId" />
+				<input type="hidden" asp-for="PersonId" />
+				<div class="d-flex justify-content-center gap-3 mt-4">
+					<button type="submit" class="btn btn-danger px-5">Remove</button>
+					<a asp-action="Index" asp-route-movieId="@Model.MovieId" class="btn btn-outline-secondary px-5">Cancel</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
