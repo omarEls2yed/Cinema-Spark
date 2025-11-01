@@ -1,8 +1,5 @@
 # CinemaSpark
 
-<p align="center">
-  <img src="[Link to your best screenshot, e.g., the browse page (لقطة الشاشة (278).jpg)]" alt="CinemaSpark Screenshot" width="80%">
-</p>
 
 CinemaSpark is a web application built with **ASP.NET MVC** for browsing, rating, and tracking movies. It provides a rich, user-friendly interface for movie enthusiasts to discover films, get detailed information, and share their opinions. The project features a complete user authentication system with distinct roles for regular users and administrators for easy content management.
 
