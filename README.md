@@ -46,3 +46,6 @@ You will need the following software installed on your machine:
 * [e.g., .NET 8 SDK]
 * [e.g., SQL Server Management Studio or another DB client]
 * [e.g., A code editor like Visual Studio 2022]
+## 🚀 Live Demo
+
+* [Watch a video demonstration of the application on LinkedIn](https://www.linkedin.com/posts/omar-elsayed9_softwaredeveloper-project-portfolio-ugcPost-7388578995555971072-aKgU?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-ClegBnfT_sAXzYoI9QBXOdOS9wfeCYoQ)
